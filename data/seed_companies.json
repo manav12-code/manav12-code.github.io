@@ -1,0 +1,19 @@
+[
+  {
+    "name": "Alex Rivera",
+    "title": "Founder & CEO",
+    "company": "AcmeAI",
+    "company_url": "https://example.com",
+    "linkedin_url": "https://www.linkedin.com/in/alexrivera",
+    "employee_count": 45,
+    "funding_stage": "Seed",
+    "country": "United States",
+    "industry_tags": "B2B SaaS, AI",
+    "mock_linkedin_posts": [
+      "2026-06-01",
+      "2026-06-10",
+      "2026-07-22",
+      "2026-08-02"
+    ]
+  }
+]
