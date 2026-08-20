@@ -35,8 +35,8 @@ class ApifyLinkedInClient {
     }
 
     return {
-      posts_last_90d: filtered.length,
-      longest_gap_days: maxGap,
+      linkedin_posts_last_90d: filtered.length,
+      longest_post_gap_days: maxGap,
       linkedin_source: this.config.token ? 'apify' : 'seed_proxy',
     };
   }

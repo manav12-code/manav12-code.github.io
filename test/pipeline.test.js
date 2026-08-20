@@ -47,7 +47,7 @@ test('runPipeline outputs qualified leads and updates dedupe store', async () =>
     },
     firmographicClient: { async enrich(candidate) { return candidate; } },
     fundingClient: { async confirmFundingStage() { return { funding_stage: 'Seed' }; } },
-    linkedinClient: { async getFounderActivity() { return { posts_last_90d: 4, longest_gap_days: 28 }; } },
+    linkedinClient: { async getFounderActivity() { return { linkedin_posts_last_90d: 4, longest_post_gap_days: 28 }; } },
     siteClient: {
       async inspect() {
         return { has_live_pricing_page: true, has_recent_activity: true, last_blog_post_date: '2026-08-01' };
