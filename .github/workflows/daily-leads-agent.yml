@@ -1,0 +1,49 @@
+name: Daily Leads Agent
+
+on:
+  schedule:
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+
+jobs:
+  run-daily-agent:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run daily lead pipeline
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          APIFY_LINKEDIN_ACTOR_ID: ${{ secrets.APIFY_LINKEDIN_ACTOR_ID }}
+          FIRMOGRAPHICS_PROVIDER: ${{ secrets.FIRMOGRAPHICS_PROVIDER }}
+          APOLLO_API_KEY: ${{ secrets.APOLLO_API_KEY }}
+          CLEARBIT_API_KEY: ${{ secrets.CLEARBIT_API_KEY }}
+          FUNDING_PROVIDER: ${{ secrets.FUNDING_PROVIDER }}
+          CRUNCHBASE_API_KEY: ${{ secrets.CRUNCHBASE_API_KEY }}
+          AIRTABLE_API_KEY: ${{ secrets.AIRTABLE_API_KEY }}
+          AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
+          AIRTABLE_TABLE_NAME: ${{ secrets.AIRTABLE_TABLE_NAME }}
+          MAX_DAILY_CANDIDATES: ${{ secrets.MAX_DAILY_CANDIDATES }}
+        run: npm run run:agent
+
+      - name: Upload lead outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-lead-outputs
+          path: |
+            outputs/*.json
+            outputs/*.csv
+            logs/runs.log
+          if-no-files-found: warn
